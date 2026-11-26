@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'jokes.dart';
+import 'package:material_ui/material_ui.dart';
+import 'lib/jokes.dart';
 
 Color appColor = Colors.green[300] as Color;
 

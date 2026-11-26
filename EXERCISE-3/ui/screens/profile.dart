@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/theme.dart';
-import '../data/profile_data.dart';
+import '../../model/profile_tile_model.dart';
 
 class ProfileApp extends StatelessWidget {
   final ProfileData profile;
@@ -24,10 +24,9 @@ class ProfileApp extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             const SizedBox(height: 40),
-            const CircleAvatar(
+            CircleAvatar(
               radius: 60,
-              backgroundImage: AssetImage(
-                  profile.avatarUrl),
+              backgroundImage: AssetImage(profile.avatarUrl),
             ),
             const SizedBox(height: 20),
             Text(
@@ -38,24 +37,17 @@ class ProfileApp extends StatelessWidget {
                 color: AppColors.primary,
               ),
             ),
-            const Text(
+            Text(
               profile.position,
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.grey,
-              ),
+              style: TextStyle(fontSize: 16, color: Colors.grey),
             ),
             const SizedBox(height: 20),
-            const ProfileTile(
-              icon: Icons.phone,
-              title: "Phone Number",
-              data: "+123 456 7890",
-            ),
-            const ProfileTile(
-              icon: Icons.location_on,
-              title: "Address",
-              data: "Cambodia",
-            ),
+            for (var title in profile.tiles)
+              ProfileTile(
+                icon: title.icon, 
+                title: title.title, 
+                data: title.value
+              )
           ],
         ),
       ),
