@@ -3,9 +3,9 @@ class Joke {
   final String title;
   final String description;
 
-  Joke({ required this.title, required this.description});
+  const Joke({ required this.title, required this.description});
 }
-const List<Joke> jokes = [
+List<Joke> jokes = [
   Joke(title: "Why did the chicken cross the road?", description: "To get to the other side!"),
   Joke(title: "Why was the math book sad?", description: "Because it had too many problems."),
   Joke(title: "What do you call a sleeping dinosaur?", description: "A dino-snore!"),
